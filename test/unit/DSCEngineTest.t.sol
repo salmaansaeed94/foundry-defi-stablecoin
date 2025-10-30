@@ -162,6 +162,40 @@ contract DSCEngineTest is StdCheats, Test {
     ///////////////////////////////////////
     // depositCollateralAndMintDsc Tests //
     ///////////////////////////////////////
+ 
+ 
+ 
+ /*
+    function testCannotMintAfterCollateralDevalues() public depositedCollateralAndMintedDsc{
+        Scenario
+
+    User deposits 10 ETH as collateral when ETH = $2000.
+
+    So user has $20,000 worth of collateral.
+
+    User mints 5,000 DSC (safe position — HF ≫ 1).
+
+    ETH price drops to $800 (collateral worth $8,000 now).
+
+    User tries to mint another 1,000 DSC → should revert with DSCEngine__BreaksHealthFactor
+
+
+
+        
+       int256 newEthPrice = 800e8;
+    MockV3Aggregator(ethUsdPriceFeed).updateAnswer(newEthPrice);
+
+      vm.startPrank(user);
+      uint256 expectedHealthFactor =
+            dsce.calculateHealthFactor(amountToMint, dsce.getUsdValue(weth, amountCollateral));
+      vm.expectRevert(abi.encodeWithSelector(DSCEngine.DSCEngine__BreaksHealthFactor.selector, expectedHealthFactor));
+      dsce.mintDsc(5 ether);
+      vm.stopPrank();
+
+    }
+*/
+
+
 
     function testRevertsIfMintedDscBreaksHealthFactor() public {
         (, int256 price,,,) = MockV3Aggregator(ethUsdPriceFeed).latestRoundData();
